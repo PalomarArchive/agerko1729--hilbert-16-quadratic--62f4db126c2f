@@ -1,0 +1,129 @@
+version: "v0.4"
+project:
+  name: "H(2) = 4 for the quadratic case of Hilbert's sixteenth problem"
+  description: >-
+    The second part of Hilbert's sixteenth problem asks how many limit cycles
+    a planar polynomial vector field can have and how they can be arranged.
+    For real fields of degree at most two, at most three limit cycles enclose
+    any one equilibrium and at most four occur in the plane. Four occur only
+    in two nests of sizes three and one. A field attaining four exists, so
+    the supremum H(2) equals four. If the Jacobian determinant of the
+    homogeneous quadratic part is nonpositive at some nonzero point, the
+    whole plane contains at most three limit cycles.
+  authors: ["Alex Gerko"]
+  responsible_maintainers: ["Alex Gerko"]
+  license: "0BSD"
+classification:
+  arxiv: ["math.DS"]
+  msc2020: ["34C07", "34C05", "37G15"]
+sources:
+  - title: "Four Limit Cycles for Planar Quadratic Vector Fields"
+    authors: ["Alex Gerko"]
+    type: paper
+    relationship: formalizes
+    location: "Revised manuscript (2026), Theorem 1.1, Corollary 1.2 and §16.4"
+    note: >-
+      This is the project's own manuscript. The earlier archive identified
+      below contains it as H2/paper.pdf. It is outside this Lean repository.
+      Section 16.4 compares the printed and formal proofs.
+  - title: "Mathematical problems"
+    authors: ["David Hilbert"]
+    contributors:
+      - name: "Mary Winston Newson"
+        role: "English translator"
+    id: "https://doi.org/10.1090/S0002-9904-1902-00923-3"
+    location: "Problem 16, second part"
+    relationship: background
+  - title: "The relative position and number of limit cycles of the quadratic differential system"
+    authors: ["L. S. Chen", "M. S. Wang"]
+    location: "Acta Math. Sinica 22 (1979), 751–758"
+    relationship: background
+    note: "An early example with four cycles."
+  - title: "A concrete example of the existence of four limit cycles for plane quadratic systems"
+    authors: ["Songling Shi"]
+    location: "Sci. Sinica 23 (1980), 153–158"
+    relationship: adapts
+    note: >-
+      For attainment, Lean changes the rational parameters and adds a term
+      to the second equation. The coefficients appear in FourCycles/Shi.lean.
+  - title: "The Songling system has exactly four limit cycles"
+    authors: ["Z. Galias", "W. Tucker"]
+    id: "https://doi.org/10.1016/j.amc.2021.126691"
+    relationship: background
+    note: "The printed argument uses this result for attainment."
+  - title: "Quadratic vector fields in the plane have a finite number of limit cycles"
+    authors: ["Rodrigo Bamón"]
+    id: "https://www.numdam.org/item/PMIHES_1986__64__111_0/"
+    relationship: background
+    note: "Finiteness for each individual field."
+  - title: "On the limit cycle distribution over two nests in quadratic systems"
+    authors: ["X. Huang", "J. W. Reyn"]
+    id: "https://doi.org/10.1017/S0004972700014945"
+    relationship: background
+    note: "Records the conjectured bound of four and the (3,1) distribution at equality."
+  - title: "Nests of limit cycles in quadratic systems"
+    authors: ["A. Zegeling"]
+    id: "https://doi.org/10.1515/anona-2024-0012"
+    relationship: background
+    note: "Addresses the distribution across two occupied nests."
+  - title: "Geometry of planar quadratic systems"
+    authors: ["Valery A. Gaiko"]
+    id: "https://arxiv.org/abs/math/0611142"
+    relationship: background
+    note: "An earlier geometric approach to the sharp bound."
+  - title: "Hilbert's 16th problem through Morse theory"
+    authors: ["Pablo Pedregal"]
+    id: "https://arxiv.org/abs/2103.07193v4"
+    relationship: background
+    note: "Proposes a bound for every degree and concludes H(2) = 4."
+  - title: "A solution of the Hilbert–Arnold problem"
+    authors: ["Aleksandr Gulkanov"]
+    id: "https://arxiv.org/abs/2612.11525"
+    relationship: background
+    note: "A related question of uniform boundedness in generic families on the sphere."
+related_formalizations:
+  - id: "sha256:dff47fa193e45a337cafccc1620f0f92b51f5b005864d21b6e5db4640b49e98b"
+    relationship: adapts
+    note: >-
+      H2-revised.zip (2026) contains the manuscript and the earlier Lean
+      4.30.0 development under H2/lean. This repository ports that proof
+      to the module system and adds the independent Challenge and its Solution.
+      The identifier is the digest of the complete archive.
+status:
+  scope: >-
+    The bounds count distinct isolated nonconstant periodic orbit images
+    in the affine real plane. The distribution at equality describes which
+    equilibria the cycles enclose. No genericity or hyperbolicity hypothesis
+    is imposed. The statements do not count multiplicities or cover degree
+    three or higher.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+fidelity:
+  divergences: >-
+    The main conclusions match Theorem 1.1 and Corollary 1.2. The latter
+    uses twelve coefficients and a nonzero witness to failure of positive
+    definiteness. Lean proves the equivalence of the two isolation conditions
+    explained in the README. Parts of the compactness and orbit comparison
+    arguments differ, and Lean proves attainment for a rational perturbation
+    of Shi's field. The manuscript's Python checks are independent of this proof.
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Assisted with mathematical arguments, Lean proofs, the coefficient
+        formulation, the module port, the Challenge and Solution, and the
+        submission metadata. In the manuscript package Codex also assisted
+        with the exposition and the Python arithmetic checks.
+    - method: copilot
+      models: ["Google Gemini Neon"]
+      tool_setup: "Assisted with the exposition of the accompanying manuscript."
+  notes: "Alex Gerko directed the project and is responsible for the submission."
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: >-
+    Codex compared the Challenge definitions and theorem statements with
+    the manuscript and earlier Lean development. No independent human review
+    of this port is claimed. Priority has not been established.

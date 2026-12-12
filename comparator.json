@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QuadraticODE.Palomar.bound",
+    "QuadraticODE.Palomar.hilbert_number_eq_four",
+    "QuadraticODE.Palomar.corollary_1_2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
